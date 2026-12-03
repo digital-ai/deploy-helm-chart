@@ -10,7 +10,7 @@ Additional documentation can be found by this link:
 
 ## Prerequisites
 
-- Kubernetes 1.20+
+- Kubernetes 1.23+ (see `kubeVersion` in `Chart.yaml`)
 - Helm 3.2.0+
 
 ## Minimal configuration for the K3D cluster
@@ -44,8 +44,7 @@ helm dependency update .
 helm install daid . -n digitalai --create-namespace --values tests/values/basic.yaml --values tests/values/openshift-route.yaml
 ```
 
-Note: The installation uses storageClass `gp2`, change the name in the `tests/values/aws.yaml` if you need something else.
-The installation is setting the route hostname, change the value of the hostname for the specific setup on the cluster.
+Note: The route hostname is set in `tests/values/openshift-route.yaml`; change it for your cluster. Set `global.storageClass` (for example `gp2` on AWS) to match the storage classes available there.
 
 On finish of the last command you will see information about helm release.
 
